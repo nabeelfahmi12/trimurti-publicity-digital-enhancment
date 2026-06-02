@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trimurti OS | Strategy Execution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #030305; 
+            color: #e2e8f0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-panel {
+            background: rgba(15, 17, 30, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .task-card:hover { border-color: rgba(99, 102, 241, 0.4); box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2); transform: translateY(-2px); }
+        
+        /* Custom Animated Checkbox UX */
+        input[type="checkbox"] { appearance: none; background-color: #1e293b; margin: 0; font: inherit; color: currentColor; width: 1.25em; height: 1.25em; border: 1px solid #334155; border-radius: 0.35em; transform: translateY(-0.075em); display: grid; place-content: center; transition: all 0.2s ease-in-out; cursor: pointer; }
+        input[type="checkbox"]::before { content: ""; width: 0.65em; height: 0.65em; transform: scale(0); transition: 120ms transform ease-in-out; box-shadow: inset 1em 1em white; background-color: white; transform-origin: center; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); }
+        input[type="checkbox"]:checked { background-color: #4f46e5; border-color: #4f46e5; }
+        input[type="checkbox"]:checked::before { transform: scale(1); }
+        input[type="checkbox"]:checked + label { text-decoration: line-through; color: #475569; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Premium App Header -->
+    <header class="glass-panel sticky top-0 z-50 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h1 class="text-lg font-bold text-white tracking-tight">Trimurti<span class="text-indigo-400 font-normal">OS</span></h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full">
+                    <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
+                    <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Live Sync Active</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-12 space-y-8">
+        
+        <!-- Master Dashboard Hero -->
+        <div class="glass-panel rounded-3xl p-8 flex flex-col md:flex-row justify-between items-center gap-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+            
+            <div class="relative z-10 w-full md:w-1/2">
+                <h2 class="text-3xl font-black text-white mb-2 tracking-tight">Strategy Rollout <span class="text-indigo-400">Tracker</span></h2>
+                <p class="text-gray-400 text-sm leading-relaxed">Execute the "Analog to AI" transition. Task states are saved locally. Close the browser and return anytime without losing progress.</p>
+            </div>
+
+            <!-- Master Circular/Linear Progress -->
+            <div class="relative z-10 w-full md:w-1/3 bg-black/40 border border-white/5 rounded-2xl p-5">
+                <div class="flex justify-between items-end mb-3">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-1">Total Completion</div>
+                        <div class="text-3xl font-black text-white" id="master-text">0%</div>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-800 rounded-full h-2.5 overflow-hidden">
+                    <div id="master-bar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strategy Grids -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- LinkedIn -->
+            <div class="glass-panel task-card rounded-2xl p-6 transition-all duration-300">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex gap-3 items-center">
+                        <div class="p-2 bg-blue-500/10 rounded-lg text-blue-400">🟦</div>
+                        <div>
+                            <h3 class="font-bold text-white">LinkedIn B2B Strategy</h3>
+                            <p class="text-[11px] text-gray-500 uppercase tracking-wider">Enterprise Acquisition</p>
+                        </div>
+                    </div>
+                    <span id="li-pct" class="text-xs font-black text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-md">0%</span>
+                </div>
+                <div class="space-y-4">
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="li-1" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Optimize profile setups for Binod Ranjan & Kumar Amitesh Anand</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="li-2" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Extract historic campaign metrics into multi-slide PDF carousels</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="li-3" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Establish a recurring Tuesday posting matrix on the corporate channel</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- YouTube -->
+            <div class="glass-panel task-card rounded-2xl p-6 transition-all duration-300">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex gap-3 items-center">
+                        <div class="p-2 bg-rose-500/10 rounded-lg text-rose-400">🟥</div>
+                        <div>
+                            <h3 class="font-bold text-white">YouTube Verification</h3>
+                            <p class="text-[11px] text-gray-500 uppercase tracking-wider">Scale & Proof</p>
+                        </div>
+                    </div>
+                    <span id="yt-pct" class="text-xs font-black text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-md">0%</span>
+                </div>
+                <div class="space-y-4">
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="yt-1" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Mandate raw video recording during site setups and activations</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="yt-2" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Post-production editing for first 3-minute cinematic mini-doc</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="yt-3" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Cut master video assets into 3 short-form vertical shorts weekly</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Instagram -->
+            <div class="glass-panel task-card rounded-2xl p-6 transition-all duration-300">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex gap-3 items-center">
+                        <div class="p-2 bg-fuchsia-500/10 rounded-lg text-fuchsia-400">🟪</div>
+                        <div>
+                            <h3 class="font-bold text-white">Instagram Culture</h3>
+                            <p class="text-[11px] text-gray-500 uppercase tracking-wider">Design Showcase</p>
+                        </div>
+                    </div>
+                    <span id="ig-pct" class="text-xs font-black text-fuchsia-400 bg-fuchsia-500/10 px-2.5 py-1 rounded-md">0%</span>
+                </div>
+                <div class="space-y-4">
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="ig-1" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Configure automated screen-record routines for digital design sessions</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="ig-2" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Deploy typography analysis detailing psychographic copy choices</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="ig-3" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Build onboarding catalog featuring profiles of core specialists</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Facebook -->
+            <div class="glass-panel task-card rounded-2xl p-6 transition-all duration-300">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex gap-3 items-center">
+                        <div class="p-2 bg-cyan-500/10 rounded-lg text-cyan-400">🔷</div>
+                        <div>
+                            <h3 class="font-bold text-white">Facebook Local Trust</h3>
+                            <p class="text-[11px] text-gray-500 uppercase tracking-wider">Regional Dominance</p>
+                        </div>
+                    </div>
+                    <span id="fb-pct" class="text-xs font-black text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-md">0%</span>
+                </div>
+                <div class="space-y-4">
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="fb-1" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Translate narrative copy into regional dialectical structures</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="fb-2" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Design image sliders presenting Generic vs. Trimurti AI Layouts</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer group">
+                        <input type="checkbox" id="fb-3" class="mt-0.5"><span class="text-sm text-gray-300 group-hover:text-white transition-colors">Schedule monthly Facebook Live "Local Ad Teardown" broadcasts</span>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- UI Logic Engine -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const groups = {
+                li: ["li-1", "li-2", "li-3"],
+                yt: ["yt-1", "yt-2", "yt-3"],
+                ig: ["ig-1", "ig-2", "ig-3"],
+                fb: ["fb-1", "fb-2", "fb-3"]
+            };
+
+            Object.values(groups).flat().forEach(id => {
+                const checkbox = document.getElementById(id);
+                if (checkbox) {
+                    checkbox.checked = localStorage.getItem(id) === "true";
+                    checkbox.addEventListener("change", (e) => {
+                        localStorage.setItem(id, e.target.checked);
+                        updateEngine();
+                    });
+                }
+            });
+
+            function updateEngine() {
+                let allChecked = 0;
+                let allTasks = 0;
+
+                Object.keys(groups).forEach(prefix => {
+                    const ids = groups[prefix];
+                    const checkedCount = ids.filter(id => document.getElementById(id)?.checked).length;
+                    const pct = Math.round((checkedCount / ids.length) * 100);
+
+                    document.getElementById(`${prefix}-pct`).innerText = `${pct}%`;
+                    
+                    allChecked += checkedCount;
+                    allTasks += ids.length;
+                });
+
+                const masterPct = Math.round((allChecked / allTasks) * 100) || 0;
+                document.getElementById("master-text").innerText = `${masterPct}%`;
+                document.getElementById("master-bar").style.width = `${masterPct}%`;
+            }
+
+            // Init on load
+            updateEngine();
+        });
+    </script>
+</body>
+</html>
